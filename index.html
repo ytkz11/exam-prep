@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>注册测绘师 - 综合能力备考平台</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>注册测绘师 - 综合能力备考平台</h1>
+            <nav class="nav">
+                <button class="nav-btn active" data-view="home">首页</button>
+                <button class="nav-btn" data-view="practice">刷题练习</button>
+                <button class="nav-btn" data-view="exam">模拟考试</button>
+                <button class="nav-btn" data-view="wrong">错题本</button>
+                <button class="nav-btn" data-view="stats">统计分析</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main container">
+        <!-- 首页 -->
+        <section id="view-home" class="view active">
+            <div class="hero">
+                <h2>备考注册测绘师综合能力</h2>
+                <p>历年真题练习，助力考试通关</p>
+            </div>
+            <div class="stats-overview">
+                <div class="stat-card">
+                    <div class="stat-number" id="total-questions">0</div>
+                    <div class="stat-label">总题数</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="completed-questions">0</div>
+                    <div class="stat-label">已练习</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="accuracy-rate">0%</div>
+                    <div class="stat-label">正确率</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="wrong-count">0</div>
+                    <div class="stat-label">错题数</div>
+                </div>
+            </div>
+            <div class="year-select">
+                <h3>选择年份开始练习</h3>
+                <div class="year-grid" id="year-grid"></div>
+            </div>
+        </section>
+
+        <!-- 刷题练习 -->
+        <section id="view-practice" class="view">
+            <div class="practice-header">
+                <div class="practice-info">
+                    <span id="practice-year">2023年</span>
+                    <span id="practice-progress">1/80</span>
+                </div>
+                <div class="practice-timer">
+                    <span id="timer">00:00:00</span>
+                </div>
+            </div>
+            <div class="question-card" id="question-card">
+                <div class="question-number">
+                    <span id="q-number">第 1 题</span>
+                    <span id="q-type" class="q-type single">单选题</span>
+                </div>
+                <div class="question-text" id="q-text"></div>
+                <div class="options" id="options"></div>
+                <div class="question-actions">
+                    <button class="btn btn-secondary" id="btn-prev">上一题</button>
+                    <button class="btn btn-primary" id="btn-check">确认答案</button>
+                    <button class="btn btn-secondary" id="btn-next">下一题</button>
+                </div>
+                <div class="answer-result" id="answer-result"></div>
+            </div>
+            <div class="question-nav" id="question-nav"></div>
+        </section>
+
+        <!-- 模拟考试 -->
+        <section id="view-exam" class="view">
+            <div class="exam-setup" id="exam-setup">
+                <h3>模拟考试设置</h3>
+                <div class="form-group">
+                    <label>选择年份：</label>
+                    <select id="exam-year-select"></select>
+                </div>
+                <div class="form-group">
+                    <label>考试时间：</label>
+                    <select id="exam-time-select">
+                        <option value="120">120分钟（标准）</option>
+                        <option value="90">90分钟</option>
+                        <option value="60">60分钟</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary btn-lg" id="btn-start-exam">开始考试</button>
+            </div>
+            <div class="exam-container" id="exam-container" style="display:none;">
+                <div class="exam-header">
+                    <div class="exam-timer" id="exam-timer">02:00:00</div>
+                    <div class="exam-progress" id="exam-progress">1/80</div>
+                </div>
+                <div class="exam-question" id="exam-question"></div>
+                <div class="exam-nav" id="exam-nav"></div>
+                <div class="exam-actions">
+                    <button class="btn btn-danger" id="btn-submit-exam">交卷</button>
+                </div>
+            </div>
+            <div class="exam-result" id="exam-result" style="display:none;"></div>
+        </section>
+
+        <!-- 错题本 -->
+        <section id="view-wrong" class="view">
+            <div class="wrong-header">
+                <h3>我的错题本</h3>
+                <div class="wrong-filters">
+                    <select id="wrong-filter-year">
+                        <option value="all">全部年份</option>
+                    </select>
+                    <button class="btn btn-primary" id="btn-practice-wrong">错题重练</button>
+                    <button class="btn btn-danger" id="btn-clear-wrong">清空错题</button>
+                </div>
+            </div>
+            <div class="wrong-list" id="wrong-list"></div>
+        </section>
+
+        <!-- 统计分析 -->
+        <section id="view-stats" class="view">
+            <h3>练习统计</h3>
+            <div class="stats-detail">
+                <div class="stats-section">
+                    <h4>各年份正确率</h4>
+                    <div class="chart-container" id="year-stats-chart"></div>
+                </div>
+                <div class="stats-section">
+                    <h4>知识点掌握情况</h4>
+                    <div class="knowledge-stats" id="knowledge-stats"></div>
+                </div>
+                <div class="stats-section">
+                    <h4>近期练习记录</h4>
+                    <div class="practice-history" id="practice-history"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p></p>
+        </div>
+    </footer>
+
+    <script src="js/data.js?v=2"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
